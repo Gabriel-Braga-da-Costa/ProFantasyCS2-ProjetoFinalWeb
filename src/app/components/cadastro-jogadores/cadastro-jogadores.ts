@@ -55,7 +55,7 @@ export class CadastroJogadores {
 
       this.toast.success('Jogador cadastrado com sucesso!');
 
-      this.router.navigate(['/']);
+      this.router.navigate(['/escalacoes']);
     })
 
   }
