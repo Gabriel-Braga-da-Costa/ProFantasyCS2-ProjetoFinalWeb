@@ -75,29 +75,43 @@ export class JogadorService {
   escalarJogador(id: number) {
 
     if (this.totalTitulares() >= 5) {
-      return false;
+      return Promise.resolve(false);
     }
 
     return this.dbService.jogadores
       .update(id, { titular: true })
-      .then(() => this.dbService.jogadores.toArray())
-      .then(jogadores => {
-        this.jogadorSignal.set(jogadores);
+      .then(quantidade => {
 
-        return true;
-      });
+        if (quantidade === 0) {
+          return false;
+        }
+
+        return this.dbService.jogadores.toArray()
+          .then(jogadores => {
+            this.jogadorSignal.set(jogadores);
+            return true;
+          })
+      }
+      )
   }
-
 
   reservarJogador(id: number) {
 
     return this.dbService.jogadores
-      .update(id, {
-        titular: false
-      })
-      .then(() => this.dbService.jogadores.toArray()
-        .then(jogadores => {
-          this.jogadorSignal.set(jogadores);
-        }))
+      .update(id, { titular: false })
+      .then(quantidade => {
+
+        if (quantidade === 0) {
+          return false;
+        }
+
+        return this.dbService.jogadores.toArray()
+          .then(jogadores => {
+
+            this.jogadorSignal.set(jogadores);
+
+            return true;
+          });
+      });
   }
 }

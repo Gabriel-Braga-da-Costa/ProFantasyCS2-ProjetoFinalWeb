@@ -5,5 +5,10 @@ import { routes } from './app.routes';
 import { provideHotToastConfig } from '@ngxpert/hot-toast';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideBrowserGlobalErrorListeners(), provideRouter(routes), provideHotToastConfig()],
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes),
+    provideHotToastConfig(),
+    provideHotToastConfig(),
+  ],
 };

@@ -73,6 +73,12 @@
                     {{pontuacaoService.calcularPontos(jogador)}} PTS
                 </strong>
 
+                <button class="btn btn-sm btn-outline-primary rounded-pill"
+                    [routerLink]="['/jogador', jogador.id, 'editar']">
+                    <i class="bi bi-pencil-square me-1"></i>
+                    Editar
+                </button>
+
                 <button class="btn btn-sm btn-outline-secondary rounded-pill" (click)="reservar(jogador)">
 
                     <i class="bi bi-arrow-down me-1"></i>
@@ -142,6 +148,12 @@
                     <i class="bi bi-arrow-up me-1"></i>
                     Escalar
 
+                </button>
+
+                <button class="btn btn-sm btn-outline-primary rounded-pill"
+                    [routerLink]="['/jogador', jogador.id, 'editar']">
+                    <i class="bi bi-pencil-square me-1"></i>
+                    Editar
                 </button>
 
                 <button class="btn btn-sm btn-outline-danger rounded-pill" (click)="removerJogador(jogador)">
