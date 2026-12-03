@@ -1,3 +1,4 @@
+
 import { Component, inject, ChangeDetectionStrategy, computed } from '@angular/core';
 import { JogadorService } from '../../services/jogador-service';
 import { RouterLink } from '@angular/router';
@@ -13,53 +14,42 @@ import { PontuacaoService } from '../../services/pontuacao-service';
 })
 export class Home {
 
-  tituloSistema = 'PRO FANTASY CS SEASON 1'
+  tituloSistema = 'PRO FANTASY CS SEASON 1';
 
   jogadorService = inject(JogadorService);
 
   pontuacaoService = inject(PontuacaoService);
 
-  totalEscalados = computed(() => {
-    return this.jogadoresExibidos().length;
-  })
-
   titulares = this.jogadorService.jogadoresTitulares;
-
-  reservas = this.jogadorService.jogadoresReservas;
 
   totalTitulares = this.jogadorService.totalTitulares;
 
+
+  // Calcula a pontuação total dos titulares
   pontuacaoTotal = computed(() => {
-    return this.pontuacaoService.calcularPontosEscalacao(this.titulares());
+    return this.pontuacaoService.calcularPontosEscalacao(
+      this.titulares()
+    );
   });
 
-  mvp = computed(() => {
-    const lista = [...this.jogadoresExibidos()];
 
-    lista.sort((a, b) => this.pontuacaoService.calcularPontos(b) - this.pontuacaoService.calcularPontos(a));
-
-    return lista[0];
-  });
-
-  jogadoresExibidos = computed(() => {
-    return this.ordenar();
-  })
-
-  remover(jogador: Jogador) {
-
-    this.jogadorService.removerJogador(jogador.id!).then(() => {
-
-    })
-
-  }
-
+  // Ordena os titulares pela maior pontuação
   ordenar = computed(() => {
 
-    const lista = [...this.jogadorService.jogadoresTitulares()];
+    const lista = [...this.titulares()];
 
-    lista.sort((a, b) => this.pontuacaoService.calcularPontos(b) - this.pontuacaoService.calcularPontos(a));
+    lista.sort((a, b) =>
+      this.pontuacaoService.calcularPontos(b) -
+      this.pontuacaoService.calcularPontos(a)
+    );
 
     return lista;
-  })
-}
+  });
 
+
+  // Retorna o melhor jogador da equipe
+  mvp = computed((): Jogador | undefined => {
+    return this.ordenar()[0];
+  });
+
+}

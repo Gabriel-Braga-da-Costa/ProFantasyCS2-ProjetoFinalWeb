@@ -17,15 +17,9 @@ export class Escalacoes {
 
   pontuacaoService = inject(PontuacaoService);
 
-  escalacaoService = inject(EscalacaoService);
-
   jogadorService = inject(JogadorService);
 
   private toast = inject(HotToastService);
-
-  jogadoresExibidos = computed(() => {
-    return this.jogadorService.jogadores();
-  });
 
   titulares = this.jogadorService.jogadoresTitulares;
 
@@ -35,6 +29,30 @@ export class Escalacoes {
 
   pontuacaoTotal = computed(() => {
     return this.pontuacaoService.calcularPontosEscalacao(this.titulares());
+  });
+
+  ordenarTitulares = computed(() => {
+
+    const lista = [...this.titulares()];
+
+    lista.sort((a, b) =>
+      this.pontuacaoService.calcularPontos(b) -
+      this.pontuacaoService.calcularPontos(a)
+    );
+
+    return lista;
+  });
+
+  ordenarReservas = computed(() => {
+
+    const lista = [...this.reservas()];
+
+    lista.sort((a, b) =>
+      this.pontuacaoService.calcularPontos(b) -
+      this.pontuacaoService.calcularPontos(a)
+    );
+
+    return lista;
   });
 
   escalar(jogador: Jogador) {
@@ -55,7 +73,7 @@ export class Escalacoes {
 
     this.jogadorService.reservarJogador(jogador.id!).then(resultado => {
 
-      if(resultado){
+      if (resultado) {
         this.toast.success('Jogador reservado com sucesso!');
       } else {
         this.toast.error('Não foi possível reservar o jogador');

@@ -24,7 +24,7 @@
             <div class="card-body">
                 <h5 class="card-title">Reservas</h5>
                 <h3 class="card-text text-white">{{reservas().length}}</h3>
-                <p class="card-text"><small class="fg-2">Melhor jogador da equipe</small></p>
+                <p class="card-text"><small class="fg-2">Melhor jogador</small></p>
             </div>
         </div>
 
@@ -46,7 +46,7 @@
     <!-- LISTA DE TITULARES -->
     <div class="d-flex flex-column gap-2">
 
-        @for (jogador of titulares(); track jogador.id) {
+        @for (jogador of ordenarTitulares(); track jogador.id) {
 
         <div class="card bg-dark text-white border-0">
 
@@ -116,7 +116,7 @@
     <!-- LISTA DE RESERVAS -->
     <div class="d-flex flex-column gap-2">
 
-        @for (jogador of reservas(); track jogador.id) {
+        @for (jogador of ordenarReservas(); track jogador.id) {
 
         <div class="card bg-dark text-white border-0">
 
