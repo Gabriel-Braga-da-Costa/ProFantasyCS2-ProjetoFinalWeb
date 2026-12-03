@@ -20,7 +20,7 @@ A persistência de dados é realizada localmente no navegador utilizando **Index
 
 | Entidade | Atributos | Relacionamento |
 | :--- | :--- | :--- |
-| **Posição / Equipe** *(Entidade 1)* | `id`, `nome`, `sigla`, `descricao` | Uma posição/equipe pode estar vinculada a vários jogadores (**1:N**). |
+| **Posição / Equipe** *(Entidade 1)* | `id`, `nome`, `dataCriacao` | Uma posição/equipe pode estar vinculada a vários jogadores (**1:N**). |
 | **Jogador** *(Entidade N)* | `id`, `nomeJogador`, `equipe`, `posicao`, `kills`, `deaths`, `assists`, `titular` | Cada jogador possui suas estatísticas de partida, vínculo com sua função/equipe e status de escalação. |
 
 ---
