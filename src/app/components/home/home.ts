@@ -42,11 +42,7 @@ export class Home {
   });
 
   jogadoresExibidos = computed(() => {
-    /*const lista = [...this.jogadorService.jogadores()];
-
-    return lista;*/
-
-    return this.jogadorService.jogadores();
+    return this.ordenar();
   })
 
   remover(jogador: Jogador) {

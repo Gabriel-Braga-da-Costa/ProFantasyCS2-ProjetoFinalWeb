@@ -1,1 +1,100 @@
-<p>ranking works!</p>
+<div class="container mt-4" style="max-width: 1232px;">
+
+    <div class="d-flex justify-content-between">
+        <h5>
+            Ranking geral dos jogadores
+        </h5>
+    </div>
+
+    <div class="table-responsive rounded-3 border border-secondary">
+
+        <table class="table table-dark table-hover align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th class="p-3">POSIÇÃO</th>
+                    <th class="p-3">JOGADOR</th>
+                    <th class="p-3">EQUIPE</th>
+                    <th class="p-3">K / D / A</th>
+                    <th class="p-3">STATUS</th>
+                    <th class="p-3 text-end">PTS</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @for (jogador of jogadores(); track jogador.id; let i = $index) {
+
+                <tr>
+
+                    <td class="p-3 fw-bold">
+                        {{i + 1}}º
+                    </td>
+
+                    <td class="p-3">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div>
+                                <strong>{{jogador.nomeJogador}}</strong>
+
+                                <div>
+                                    <small class="text-secondary">
+                                        {{jogador.posicao}}
+                                    </small>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td class="p-3">
+                        {{jogador.equipe}}
+                    </td>
+
+                    <td class="p-3">
+
+                        <span class="text-success">{{jogador.kills}}</span> /
+                        <span class="text-danger">{{jogador.deaths}}</span> /
+                        {{jogador.assists}}
+
+                    </td>
+
+                    <td class="p-3">
+
+                        @if (jogador.titular) {
+                        <span class="badge text-bg-success">
+                            Titular
+                        </span>
+                        } @else {
+                        <span class="badge text-bg-secondary">
+                            Reserva
+                        </span>
+                        }
+
+                    </td>
+
+                    <td class="p-3 text-end text-warning fw-bold fs-5">
+                        {{pontuacaoService.calcularPontos(jogador)}}
+                    </td>
+
+                </tr>
+
+                } @empty {
+
+                <tr>
+                    <td colspan="6" class="text-center text-secondary p-4">
+                        Nenhum jogador cadastrado.
+                    </td>
+                </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

@@ -4,10 +4,11 @@ import { EscalacaoService } from '../../services/escalacao-service';
 import { JogadorService } from '../../services/jogador-service';
 import { Jogador } from '../../model/jogador';
 import { HotToastService } from '@ngxpert/hot-toast';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-escalacoes',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './escalacoes.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './escalacoes.css',
@@ -38,20 +39,38 @@ export class Escalacoes {
 
   escalar(jogador: Jogador) {
 
-    this.jogadorService.escalarJogador(jogador.id!);
+    this.jogadorService.escalarJogador(jogador.id!)
+      .then((resultado: boolean) => {
+
+        if (resultado) {
+          this.toast.success('Jogador escalado com sucesso!');
+
+        } else {
+          this.toast.error('Não foi possível escalar o jogador!');
+        }
+      });
   }
 
   reservar(jogador: Jogador) {
 
-    this.jogadorService.reservarJogador(jogador.id!);
+    this.jogadorService.reservarJogador(jogador.id!).then(resultado => {
+
+      if(resultado){
+        this.toast.success('Jogador reservado com sucesso!');
+      } else {
+        this.toast.error('Não foi possível reservar o jogador');
+      }
+    });
   }
 
   removerJogador(jogador: Jogador) {
-    return this.escalacaoService.removerJogador(jogador.id!).then(() => {
-
-      this.toast.success('Removido com sucesso!')
-
-    })
+    this.jogadorService.removerJogador(jogador.id!)
+      .then(() => {
+        this.toast.success('Jogador removido com sucesso!');
+      })
+      .catch(() => {
+        this.toast.error('Erro ao remover o jogador!');
+      })
 
   }
 

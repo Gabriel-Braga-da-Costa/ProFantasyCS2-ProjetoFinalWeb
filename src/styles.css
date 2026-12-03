@@ -55,6 +55,29 @@ body {
     flex-shrink: 0;
 }
 
+.icone-erro {
+    width: 100px;
+    height: 100px;
+
+    background-color: rgba(255, 193, 7, 0.08);
+    color: #ffc107;
+
+    border: 1px solid rgba(255, 193, 7, 0.2);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 45px;
+}
+
+.codigo-erro {
+    font-size: clamp(90px, 15vw, 140px);
+    letter-spacing: -5px;
+    line-height: 1;
+}
+
 thead {
     --bs-table-bg: #2b3035;
 }

@@ -53,7 +53,7 @@ export class CadastroJogadores {
     this.jogadorService.addJogador(novoJogador).then(() => {
       this.formJogador.reset();
 
-      this.toast.success('Sucesso');
+      this.toast.success('Jogador cadastrado com sucesso!');
 
       this.router.navigate(['/']);
     })
