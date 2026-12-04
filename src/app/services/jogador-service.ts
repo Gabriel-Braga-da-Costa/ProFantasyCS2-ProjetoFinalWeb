@@ -1,6 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Jogador } from '../model/jogador';
 import { DbService } from './db-service';
+import { EscalacaoService } from './escalacao-service';
 
 @Injectable({
   providedIn: 'root',
@@ -9,18 +10,30 @@ export class JogadorService {
 
   private dbService = inject(DbService);
 
+  private escalacaoService = inject(EscalacaoService);
+
   //lista
   private jogadorSignal = signal<Jogador[]>([]);
 
   //signal para leitura
   jogadores = this.jogadorSignal.asReadonly();
 
+  jogadoresDaEscalacao = computed(() => {
+    const id = this.escalacaoService.escalacaoAtivaId();
+
+    if (id === null) {
+      return [];
+    }
+
+    return this.jogadores().filter(jogador => jogador.escalacaoId === id);
+  })
+
   jogadoresTitulares = computed(() => {
-    return this.jogadores().filter(jogador => jogador.titular === true);
+    return this.jogadoresDaEscalacao().filter(jogador => jogador.titular === true);
   });
 
   jogadoresReservas = computed(() => {
-    return this.jogadores().filter(jogador => jogador.titular !== true);
+    return this.jogadoresDaEscalacao().filter(jogador => jogador.titular !== true);
   });
 
   totalTitulares = computed(() => {
@@ -60,9 +73,16 @@ export class JogadorService {
 
   }
 
-  atualizarJogador(id: number, nomeJogador: string, equipe: string, posicao: string, kills: number, deaths: number, assists: number, titular: boolean) {
+  atualizarJogador(id: number, nomeJogador: string, equipe: string,
+    posicao: string, kills: number, deaths: number, assists: number,
+    escalacaoId: number, titular: boolean) {
+
     return this.dbService.jogadores
-      .update(id, { nomeJogador: nomeJogador, equipe: equipe, posicao: posicao, kills: kills, deaths: deaths, assists: assists, titular: titular })
+      .update(id, {
+        nomeJogador: nomeJogador, equipe: equipe,
+        posicao: posicao, kills: kills, deaths: deaths, assists: assists,
+        escalacaoId: escalacaoId, titular: titular
+      })
       .then(() => this.dbService.jogadores.toArray())
       .then(jogadores => this.jogadorSignal.set(jogadores));
   }

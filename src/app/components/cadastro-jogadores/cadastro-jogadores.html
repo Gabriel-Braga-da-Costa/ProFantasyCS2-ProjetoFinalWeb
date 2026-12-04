@@ -37,6 +37,38 @@
         </div>
 
         <div class="mb-2">
+            <label for="escalacaoId" class="form-label">
+                Equipe fantasy:
+            </label>
+
+            <select id="escalacaoId" class="form-select" formControlName="escalacaoId">
+
+                <option [ngValue]="null" disabled>
+                    Selecione uma escalação
+                </option>
+
+                @for (escalacao of escalacoes(); track escalacao.id) {
+                <option [ngValue]="escalacao.id">
+                    {{escalacao.nome}}
+                </option>
+                }
+
+            </select>
+            @if (formJogador.controls.escalacaoId.invalid &&
+            formJogador.controls.escalacaoId.touched) {
+
+            <div class="text-danger">
+                A escalação é obrigatória.
+            </div>
+            }
+            @if (escalacoes().length === 0) {
+            <small class="text-warning">
+                Cadastre uma equipe fantasy antes de cadastrar jogadores.
+            </small>
+            }
+        </div>
+
+        <div class="mb-2">
             <label for="kills" class="form-label">
                 Kills:
             </label>
