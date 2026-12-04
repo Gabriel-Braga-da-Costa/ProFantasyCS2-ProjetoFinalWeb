@@ -5,6 +5,7 @@ import { JogadorService } from '../../services/jogador-service';
 import { Jogador } from '../../model/jogador';
 import { Posicao } from '../../model/posicao';
 import { HotToastService } from '@ngxpert/hot-toast';
+import { EscalacaoService } from '../../services/escalacao-service';
 
 @Component({
   selector: 'app-cadastro-jogadores',
@@ -15,10 +16,13 @@ import { HotToastService } from '@ngxpert/hot-toast';
 })
 export class CadastroJogadores {
 
+  private escalacaoService = inject(EscalacaoService);
   private jogadorService = inject(JogadorService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private toast = inject(HotToastService);
+
+  escalacoes = this.escalacaoService.escalacoes;
 
   emEdicao = this.route.snapshot.paramMap.has('id');
   jogadorId = Number(this.route.snapshot.paramMap.get('id'));
@@ -32,7 +36,8 @@ export class CadastroJogadores {
     kills: new FormControl(0, [Validators.required, Validators.min(0)]),
     deaths: new FormControl(0, [Validators.required, Validators.min(0)]),
     assists: new FormControl(0, [Validators.required, Validators.min(0)]),
-    titular: new FormControl<boolean>(false, { nonNullable: true })
+    escalacaoId: new FormControl(0, Validators.required),
+    titular: new FormControl(false, Validators.required)
   });
 
   cancelar() {
@@ -47,7 +52,8 @@ export class CadastroJogadores {
       kills: this.formJogador.value.kills!,
       deaths: this.formJogador.value.deaths!,
       assists: this.formJogador.value.assists!,
-      titular: this.formJogador.value.titular!
+      escalacaoId: this.formJogador.value.escalacaoId!,
+      titular: false
     };
 
     this.jogadorService.addJogador(novoJogador).then(() => {
@@ -69,6 +75,7 @@ export class CadastroJogadores {
       this.formJogador.value.kills!,
       this.formJogador.value.deaths!,
       this.formJogador.value.assists!,
+      this.formJogador.value.escalacaoId!,
       this.formJogador.value.titular!
     ).then(() => {
       this.router.navigate(['/']);

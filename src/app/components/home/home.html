@@ -3,9 +3,34 @@
 </div>
 
 <div class="mx-auto" style="max-width: 1232px;">
+    <div class="d-flex justify-content-between align-items-end mb-4 gap-3 flex-wrap">
+        <div style="width: 350px; max-width: 100%;">
+            <label class="form-label text-secondary" for="equipeFantasy">
+                Equipe Fantasy
+            </label>
+
+            <select id="equipeFantasy" class="form-select" [ngModel]="escalacaoAtivaId()"
+                (ngModelChange)="escalacaoService.selecionarEscalacao($event)">
+
+                <option [ngValue]="null" disabled>
+                    Selecione uma equipe
+                </option>
+
+                @for (escalacao of escalacoes(); track escalacao.id) {
+                <option [ngValue]="escalacao.id">
+                    {{escalacao.nome}}
+                </option>
+                }
+            </select>
+        </div>
+
+        <a class="btn btn-outline-warning" routerLink="/equipes">
+            Minhas equipes
+        </a>
+
+    </div>
 
     <div class="d-flex flex-row justify-content-center gap-3">
-
         <div class="card card-row bg-dark text-white" style="width: 400px;">
             <div class="card-body">
                 <h5 class="card-title">Pontuação</h5>
@@ -40,6 +65,7 @@
 
 
 </div>
+
 
 <div class="mx-auto mt-3" style="max-width: 1232px;">
 

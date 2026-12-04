@@ -4,10 +4,12 @@ import { JogadorService } from '../../services/jogador-service';
 import { RouterLink } from '@angular/router';
 import { Jogador } from '../../model/jogador';
 import { PontuacaoService } from '../../services/pontuacao-service';
+import { FormsModule } from '@angular/forms';
+import { EscalacaoService } from '../../services/escalacao-service';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [RouterLink, FormsModule],
   templateUrl: './home.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home.css',
@@ -17,6 +19,12 @@ export class Home {
   tituloSistema = 'PRO FANTASY CS SEASON 1';
 
   jogadorService = inject(JogadorService);
+
+  escalacaoService = inject(EscalacaoService);
+
+  escalacoes = this.escalacaoService.escalacoes;
+
+  escalacaoAtivaId = this.escalacaoService.escalacaoAtivaId;
 
   pontuacaoService = inject(PontuacaoService);
 

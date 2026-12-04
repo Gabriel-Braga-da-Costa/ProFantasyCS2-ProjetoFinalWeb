@@ -5,10 +5,11 @@ import { JogadorService } from '../../services/jogador-service';
 import { Jogador } from '../../model/jogador';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-escalacoes',
-  imports: [RouterLink],
+  imports: [RouterLink, FormsModule],
   templateUrl: './escalacoes.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './escalacoes.css',
@@ -18,6 +19,12 @@ export class Escalacoes {
   pontuacaoService = inject(PontuacaoService);
 
   jogadorService = inject(JogadorService);
+
+  escalacaoService = inject(EscalacaoService);
+
+  escalacoes = this.escalacaoService.escalacoes;
+
+  escalacaoAtivaId = this.escalacaoService.escalacaoAtivaId;
 
   private toast = inject(HotToastService);
 
